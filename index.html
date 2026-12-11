@@ -40,6 +40,8 @@ input{width:100%;padding:12px;margin:8px 0;border:2px solid #EAD9A8;border-radiu
 .hidden{display:none}
 .success{text-align:center;padding:20px}
 .check{width:90px;height:90px;background:#C9A227;color:#fff;border-radius:50%;font-size:50px;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.pay{background:#FFF3D6;border:2px dashed #C9A227;border-radius:16px;padding:16px;margin:16px 0}
+.paynum{font-size:28px;font-weight:800;color:#7A1F1F;letter-spacing:2px}
 </style>
 </head>
 <body>
@@ -94,9 +96,9 @@ input{width:100%;padding:12px;margin:8px 0;border:2px solid #EAD9A8;border-radiu
   <h2 style="color:#7A1F1F;text-align:center">سلة الطلب (<span id="count2">0</span>)</h2>
   <div id="list">لسه مفيش حاجة في السلة</div>
   <h3>الاجمالي: <span id="total">0</span> جنيه</h3>
-  <input id="name" placeholder="الاسم ثلاثي">
-  <input id="phone" placeholder="رقم الموبايل">
-  <input id="addr" placeholder="العنوان">
+  <input id="name" placeholder="الاسم ثلاثي - مثال: محمد مسعد احمد">
+  <input id="phone" placeholder="رقم الموبايل - 11 رقم">
+  <input id="addr" placeholder="العنوان بالتفصيل - الشارع والعمارة وعلامة مميزة">
   <button class="whats" onclick="order()">اطلب على واتساب</button>
 </div>
 
@@ -105,13 +107,20 @@ input{width:100%;padding:12px;margin:8px 0;border:2px solid #EAD9A8;border-radiu
     <div class="check">✓</div>
     <h2 style="color:#7A1F1F;margin:14px">تم استلام طلبك بنجاح</h2>
     <p>رقم الطلب #1234</p>
-    <p>هنكلمك على واتساب خلال دقايق</p>
-    <button class="add" style="background:#7A1F1F;color:#fff;border:none;padding:10px 18px;border-radius:30px;font-weight:800" onclick="location.reload()">ارجع للمنيو</button>
+    <div class="pay">
+      <b style="color:#7A1F1F">حول الفلوس على الرقم ده:</b><br>
+      <div class="paynum">01010852209</div>
+      <span>فودافون كاش / انستا باي</span><br>
+      <span>المبلغ: <b id="paytotal">0</b> جنيه</span>
+    </div>
+    <p>بعد ما تحول ابعتلنا صورة التحويل على واتساب</p>
+    <button class="whats" onclick="sendWhats()">حولت خلاص - ابعت على واتساب</button><br><br>
+    <button style="background:#7A1F1F;color:#fff;border:none;padding:10px 18px;border-radius:30px;font-weight:800" onclick="location.reload()">ارجع للمنيو</button>
   </div>
 </div>
 
 <script>
-let cart={},total=0,count=0;
+let cart={},total=0,count=0,lastMsg='';
 function change(n,p,id,d){
   if(!cart[n]) cart[n]={price:p,qty:0};
   cart[n].qty+=d;
@@ -132,25 +141,19 @@ function order(){
   let name=document.getElementById('name').value.trim();
   let phone=document.getElementById('phone').value.trim();
   let addr=document.getElementById('addr').value.trim();
-  if(name.split(' ').filter(x=>x).length < 3){
-    alert('اكتب الاسم ثلاثي لو سمحت');
-    return;
-  }
-  if(phone.length < 11){
-    alert('اكتب رقم موبايل صح');
-    return;
-  }
-  if(addr.length < 5){
-    alert('اكتب العنوان بالتفصيل');
-    return;
-  }
+  if(count==0){alert('لسه مخترتش حاجة من المنيو');return;}
+  if(name.split(' ').filter(x=>x).length < 3){alert('اكتب الاسم ثلاثي لو سمحت');return;}
+  if(phone.length != 11 || !phone.startsWith('01')){alert('اكتب رقم موبايل صح 11 رقم بيبدأ بـ 01');return;}
+  if(addr.length < 15){alert('اكتب العنوان بالتفصيل: الشارع والعمارة وعلامة مميزة');return;}
+  document.getElementById('paytotal').innerText=total;
   document.getElementById('cart').classList.add('hidden');
   document.getElementById('done').classList.remove('hidden');
-  let msg='طلب جديد من ذوق:%0Aالاسم: '+name+'%0Aالموبايل: '+phone+'%0Aالعنوان: '+addr+'%0A---%0A';
-  for(let k in cart){msg+=k+' x '+cart[k].qty+'%0A';}
-  msg+='الاجمالي: '+total+' جنيه';
-  window.open('https://wa.me/201010852209?text='+msg);
+  lastMsg='طلب جديد من ذوق:%0Aالاسم: '+name+'%0Aالموبايل: '+phone+'%0Aالعنوان: '+addr+'%0A---%0A';
+  for(let k in cart){lastMsg+=k+' x '+cart[k].qty+'%0A';}
+  lastMsg+='الاجمالي: '+total+' جنيه%0Aهحول على: 01010852209';
+  document.getElementById('done').scrollIntoView();
 }
+function sendWhats(){window.open('https://wa.me/201010852209?text='+lastMsg);}
 function showFood(){document.getElementById('food').classList.remove('hidden');document.getElementById('drinks').classList.add('hidden');document.getElementById('tabFood').classList.add('active');document.getElementById('tabDrinks').classList.remove('active');document.getElementById('food').scrollIntoView();}
 function showDrinks(){document.getElementById('drinks').classList.remove('hidden');document.getElementById('food').classList.add('hidden');document.getElementById('tabDrinks').classList.add('active');document.getElementById('tabFood').classList.remove('active');document.getElementById('drinks').scrollIntoView();}
 </script>
