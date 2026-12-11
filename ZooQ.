@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ذوق - طعم يستاهل التجربة</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{background:#FFF8EC;color:#3B1A1A}
+.banner2{background:#FFF8EC;border:2px solid #C9A227;border-radius:20px;margin:16px;padding:16px;display:flex;align-items:center;justify-content:space-between}
+.logo2{font-family:'Aref Ruqaa',serif;font-size:56px;color:#7A1F1F;line-height:1}
+.sub2{color:#C9A227;letter-spacing:3px;font-weight:800;font-size:13px}
+.banner2 img{width:180px;height:140px;object-fit:cover;border-radius:16px}
+.btns{display:flex;justify-content:center;gap:14px;margin:20px 0;flex-wrap:wrap}
+.circle{width:86px;height:86px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;text-align:center;cursor:pointer;border:3px solid #C9A227}
+.c1{background:#7A1F1F}.c2{background:#D2691E}.c3{background:#C9A227}.c4{background:#5C1414}
+.cards{display:flex;gap:16px;justify-content:center;margin:16px;flex-wrap:wrap}
+.card{background:#fff;border:2px solid #C9A227;border-radius:20px;padding:12px;width:170px;text-align:center;cursor:pointer}
+.card img{width:100%;height:120px;object-fit:cover;border-radius:14px}
+.card h3{color:#7A1F1F;margin-top:8px}
+.slogan{text-align:center;font-size:26px;font-weight:800;color:#7A1F1F;margin:10px}
+.slogan span{color:#C9A227}
+.tabs{display:flex;justify-content:center;gap:12px;margin:20px}
+.tab{padding:14px 28px;border-radius:30px;border:2px solid #C9A227;background:#fff;font-weight:800;cursor:pointer;font-size:18px}
+.tab.active{background:#7A1F1F;color:#fff}
+.menu{padding:16px}
+.item{background:#fff;border:2px solid #EAD9A8;border-radius:18px;padding:12px;margin:12px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item img{width:90px;height:90px;border-radius:12px;object-fit:contain;background:#fff;filter:saturate(2.2) contrast(1.3) brightness(1.05)}
+.price{color:#D2691E;font-weight:800;font-size:20px}
+.add{background:#7A1F1F;color:#fff;border:none;padding:10px 18px;border-radius:30px;font-weight:800;cursor:pointer}
+.cartbox{background:#fff;border:2px solid #C9A227;border-radius:20px;margin:16px;padding:16px}
+input{width:100%;padding:12px;margin:8px 0;border:2px solid #EAD9A8;border-radius:12px;font-family:'Cairo'}
+.whats{background:#25D366;color:#fff;border:none;width:100%;padding:16px;border-radius:30px;font-size:18px;font-weight:800;cursor:pointer}
+.hidden{display:none}
+.success{text-align:center;padding:20px}
+.check{width:90px;height:90px;background:#C9A227;color:#fff;border-radius:50%;font-size:50px;display:flex;align-items:center;justify-content:center;margin:0 auto}
+</style>
+</head>
+<body>
+
+<div class="banner2">
+  <div>
+    <div class="logo2">ذوق</div>
+    <div class="sub2">ZOQ - TASTE HOUSE</div>
+  </div>
+  <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600">
+</div>
+
+<div class="btns">
+  <div class="circle c1" onclick="showFood()">المنيو</div>
+  <div class="circle c2" onclick="document.getElementById('cart').scrollIntoView()">السلة</div>
+  <div class="circle c3">تواصل معنا</div>
+  <div class="circle c4">عن ذوق</div>
+</div>
+
+<div class="cards">
+  <div class="card" onclick="showFood()"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400"><h3>🍔 مأكولات</h3></div>
+  <div class="card" onclick="showDrinks()"><img src="https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400"><h3>🥤 مشروبات</h3></div>
+</div>
+
+<div class="slogan">طعم <span>يستاهل التجربة</span></div>
+
+<div class="tabs">
+  <button class="tab active" id="tabFood" onclick="showFood()">🍔 مأكولات</button>
+  <button class="tab" id="tabDrinks" onclick="showDrinks()">🥤 مشروبات</button>
+</div>
+
+<div class="menu" id="food">
+  <h2 style="text-align:center;color:#7A1F1F">🍔 المأكولات</h2>
+  <div class="item"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200"><div><b>برجر كلاسيك</b><div class="price">95 جنيه</div></div><button class="add" onclick="add('برجر كلاسيك',95)">اطلب +</button></div>
+  <div class="item"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=200"><div><b>دبل تشيز</b><div class="price">125 جنيه</div></div><button class="add" onclick="add('دبل تشيز',125)">اطلب +</button></div>
+  <div class="item"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=200"><div><b>بيتزا ببروني</b><div class="price">120 جنيه</div></div><button class="add" onclick="add('بيتزا ببروني',120)">اطلب +</button></div>
+  <div class="item"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=200"><div><b>بيتزا مارغريتا</b><div class="price">100 جنيه</div></div><button class="add" onclick="add('بيتزا مارغريتا',100)">اطلب +</button></div>
+</div>
+
+<div class="menu hidden" id="drinks">
+  <h2 style="text-align:center;color:#7A1F1F">🥤 المشروبات</h2>
+  <div class="item"><img src="https://images.unsplash.com/photo-1554866585-cd94860890b7?w=200"><div><b>تويست</b><div class="price">15 جنيه</div></div><button class="add" onclick="add('تويست',15)">اطلب +</button></div>
+  <div class="item"><img src="https://talabat.dhmedia.io/image/product-information-management/6a3e2735f7633c798fed8940.jpg?size=520"><div><b>فيوري - ازازة بلاستيك</b><div class="price">25 جنيه</div></div><button class="add" onclick="add('فيوري',25)">اطلب +</button></div>
+  <div class="item"><img src="https://hungerstation.dhmedia.io/image/global-menu-service/HS_SA/pos-chain/HS-Shaw/7245921148fd7f668cbd073325ecb4b3.png?width=1440&quality=75&webp=true"><div><b>بيبسي</b><div class="price">20 جنيه</div></div><button class="add" onclick="add('بيبسي',20)">اطلب +</button></div>
+  <div class="item"><img src="https://talabat.dhmedia.io/image/product-information-management/69a56d1ed1f4b35a12b5a61a.jpg?size=520"><div><b>فولت</b><div class="price">13 جنيه</div></div><button class="add" onclick="add('فولت',13)">اطلب +</button></div>
+  <div class="item"><img src="https://talabat.dhmedia.io/image/product-information-management/6a07245f9dd09abd2ae4563e.JPG"><div><b>غوريلا</b><div class="price">30 جنيه</div></div><button class="add" onclick="add('غوريلا',30)">اطلب +</button></div>
+  <div class="item"><img src="https://static-content.owner.com/funnel/images/ccf0eacd-2267-4ea0-bc63-c889af34bf18?v=0573266745"><div><b>ريد بول</b><div class="price">55 جنيه</div></div><button class="add" onclick="add('ريد بول',55)">اطلب +</button></div>
+  <div class="item"><img src="https://monster001.netlify.app/images/ff.png"><div><b>مونستر</b><div class="price">55 جنيه</div></div><button class="add" onclick="add('مونستر',55)">اطلب +</button></div>
+</div>
+
+<div class="cartbox" id="cart">
+  <h2 style="color:#7A1F1F;text-align:center">سلة الطلب</h2>
+  <div id="list">لسه مفيش حاجة في السلة</div>
+  <h3>الاجمالي: <span id="total">0</span> جنيه</h3>
+  <input id="name" placeholder="الاسم">
+  <input id="phone" placeholder="رقم الموبايل">
+  <input id="addr" placeholder="العنوان">
+  <button class="whats" onclick="order()">اطلب على واتساب</button>
+</div>
+
+<div class="cartbox hidden" id="done">
+  <div class="success">
+    <div class="check">✓</div>
+    <h2 style="color:#7A1F1F;margin:14px">تم استلام طلبك بنجاح</h2>
+    <p>رقم الطلب #1234</p>
+    <p>هنكلمك على واتساب خلال دقايق</p>
+    <button class="add" onclick="location.reload()">ارجع للمنيو</button>
+  </div>
+</div>
+
+<script>
+let cart=[],total=0;
+function add(n,p){cart.push(n+' - '+p+' جنيه');total+=p;document.getElementById('list').innerHTML=cart.join('<br>');document.getElementById('total').innerText=total;}
+function order(){document.getElementById('cart').classList.add('hidden');document.getElementById('done').classList.remove('hidden');let msg='طلب جديد من ذوق:%0A'+cart.join('%0A')+'%0Aالاجمالي: '+total;window.open('https://wa.me/201000000000?text='+msg);}
+function showFood(){document.getElementById('food').classList.remove('hidden');document.getElementById('drinks').classList.add('hidden');document.getElementById('tabFood').classList.add('active');document.getElementById('tabDrinks').classList.remove('active');document.getElementById('food').scrollIntoView();}
+function showDrinks(){document.getElementById('drinks').classList.remove('hidden');document.getElementById('food').classList.add('hidden');document.getElementById('tabDrinks').classList.add('active');document.getElementById('tabFood').classList.remove('active');document.getElementById('drinks').scrollIntoView();}
+</script>
+</body>
+</html>
