@@ -94,7 +94,7 @@ input{width:100%;padding:12px;margin:8px 0;border:2px solid #EAD9A8;border-radiu
   <h2 style="color:#7A1F1F;text-align:center">سلة الطلب (<span id="count2">0</span>)</h2>
   <div id="list">لسه مفيش حاجة في السلة</div>
   <h3>الاجمالي: <span id="total">0</span> جنيه</h3>
-  <input id="name" placeholder="الاسم">
+  <input id="name" placeholder="الاسم ثلاثي">
   <input id="phone" placeholder="رقم الموبايل">
   <input id="addr" placeholder="العنوان">
   <button class="whats" onclick="order()">اطلب على واتساب</button>
@@ -129,9 +129,24 @@ function change(n,p,id,d){
   document.getElementById('list').innerHTML=html||'لسه مفيش حاجة في السلة';
 }
 function order(){
+  let name=document.getElementById('name').value.trim();
+  let phone=document.getElementById('phone').value.trim();
+  let addr=document.getElementById('addr').value.trim();
+  if(name.split(' ').filter(x=>x).length < 3){
+    alert('اكتب الاسم ثلاثي لو سمحت');
+    return;
+  }
+  if(phone.length < 11){
+    alert('اكتب رقم موبايل صح');
+    return;
+  }
+  if(addr.length < 5){
+    alert('اكتب العنوان بالتفصيل');
+    return;
+  }
   document.getElementById('cart').classList.add('hidden');
   document.getElementById('done').classList.remove('hidden');
-  let msg='طلب جديد من ذوق:%0A';
+  let msg='طلب جديد من ذوق:%0Aالاسم: '+name+'%0Aالموبايل: '+phone+'%0Aالعنوان: '+addr+'%0A---%0A';
   for(let k in cart){msg+=k+' x '+cart[k].qty+'%0A';}
   msg+='الاجمالي: '+total+' جنيه';
   window.open('https://wa.me/201010852209?text='+msg);
