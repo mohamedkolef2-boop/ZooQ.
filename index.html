@@ -13,7 +13,8 @@ body{background:#FFF8EC;color:#3B1A1A}
 .sub2{color:#C9A227;letter-spacing:3px;font-weight:800;font-size:13px}
 .banner2 img{width:180px;height:140px;object-fit:cover;border-radius:16px}
 .btns{display:flex;justify-content:center;gap:14px;margin:20px 0;flex-wrap:wrap}
-.circle{width:86px;height:86px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;text-align:center;cursor:pointer;border:3px solid #C9A227}
+.circle{width:86px;height:86px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;text-align:center;cursor:pointer;border:3px solid #C9A227;position:relative}
+.badge{position:absolute;top:-5px;left:-5px;background:#FF2D2D;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;border:2px solid #fff}
 .c1{background:#7A1F1F}.c2{background:#D2691E}.c3{background:#C9A227}.c4{background:#5C1414}
 .cards{display:flex;gap:16px;justify-content:center;margin:16px;flex-wrap:wrap}
 .card{background:#fff;border:2px solid #C9A227;border-radius:20px;padding:12px;width:170px;text-align:center;cursor:pointer}
@@ -49,7 +50,7 @@ input{width:100%;padding:12px;margin:8px 0;border:2px solid #EAD9A8;border-radiu
 
 <div class="btns">
   <div class="circle c1" onclick="showFood()">المنيو</div>
-  <div class="circle c2" onclick="document.getElementById('cart').scrollIntoView()">السلة</div>
+  <div class="circle c2" onclick="document.getElementById('cart').scrollIntoView()">السلة<span class="badge" id="count">0</span></div>
   <div class="circle c3">تواصل معنا</div>
   <div class="circle c4">عن ذوق</div>
 </div>
@@ -86,7 +87,7 @@ input{width:100%;padding:12px;margin:8px 0;border:2px solid #EAD9A8;border-radiu
 </div>
 
 <div class="cartbox" id="cart">
-  <h2 style="color:#7A1F1F;text-align:center">سلة الطلب</h2>
+  <h2 style="color:#7A1F1F;text-align:center">سلة الطلب (<span id="count2">0</span>)</h2>
   <div id="list">لسه مفيش حاجة في السلة</div>
   <h3>الاجمالي: <span id="total">0</span> جنيه</h3>
   <input id="name" placeholder="الاسم">
@@ -106,9 +107,26 @@ input{width:100%;padding:12px;margin:8px 0;border:2px solid #EAD9A8;border-radiu
 </div>
 
 <script>
-let cart=[],total=0;
-function add(n,p){cart.push(n+' - '+p+' جنيه');total+=p;document.getElementById('list').innerHTML=cart.join('<br>');document.getElementById('total').innerText=total;}
-function order(){document.getElementById('cart').classList.add('hidden');document.getElementById('done').classList.remove('hidden');let msg='طلب جديد من ذوق:%0A'+cart.join('%0A')+'%0Aالاجمالي: '+total;window.open('https://wa.me/201010852209?text='+msg);}
+let cart={},total=0,count=0;
+function add(n,p){
+  if(cart[n]){cart[n].qty++;}
+  else{cart[n]={price:p,qty:1};}
+  total+=p; count++;
+  document.getElementById('count').innerText=count;
+  document.getElementById('count2').innerText=count;
+  document.getElementById('total').innerText=total;
+  let html='';
+  for(let k in cart){html+=k+' x '+cart[k].qty+' = '+(cart[k].price*cart[k].qty)+' جنيه<br>';}
+  document.getElementById('list').innerHTML=html;
+}
+function order(){
+  document.getElementById('cart').classList.add('hidden');
+  document.getElementById('done').classList.remove('hidden');
+  let msg='طلب جديد من ذوق:%0A';
+  for(let k in cart){msg+=k+' x '+cart[k].qty+'%0A';}
+  msg+='الاجمالي: '+total+' جنيه';
+  window.open('https://wa.me/201010852209?text='+msg);
+}
 function showFood(){document.getElementById('food').classList.remove('hidden');document.getElementById('drinks').classList.add('hidden');document.getElementById('tabFood').classList.add('active');document.getElementById('tabDrinks').classList.remove('active');document.getElementById('food').scrollIntoView();}
 function showDrinks(){document.getElementById('drinks').classList.remove('hidden');document.getElementById('food').classList.add('hidden');document.getElementById('tabDrinks').classList.add('active');document.getElementById('tabFood').classList.remove('active');document.getElementById('drinks').scrollIntoView();}
 </script>
