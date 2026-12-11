@@ -108,7 +108,7 @@ input{width:100%;padding:12px;margin:8px 0;border:2px solid #EAD9A8;border-radiu
 <script>
 let cart=[],total=0;
 function add(n,p){cart.push(n+' - '+p+' جنيه');total+=p;document.getElementById('list').innerHTML=cart.join('<br>');document.getElementById('total').innerText=total;}
-function order(){document.getElementById('cart').classList.add('hidden');document.getElementById('done').classList.remove('hidden');let msg='طلب جديد من ذوق:%0A'+cart.join('%0A')+'%0Aالاجمالي: '+total;window.open('https://wa.me/201000000000?text='+msg);}
+function order(){document.getElementById('cart').classList.add('hidden');document.getElementById('done').classList.remove('hidden');let msg='طلب جديد من ذوق:%0A'+cart.join('%0A')+'%0Aالاجمالي: '+total;window.open('https://wa.me/201010852209?text='+msg);}
 function showFood(){document.getElementById('food').classList.remove('hidden');document.getElementById('drinks').classList.add('hidden');document.getElementById('tabFood').classList.add('active');document.getElementById('tabDrinks').classList.remove('active');document.getElementById('food').scrollIntoView();}
 function showDrinks(){document.getElementById('drinks').classList.remove('hidden');document.getElementById('food').classList.add('hidden');document.getElementById('tabDrinks').classList.add('active');document.getElementById('tabFood').classList.remove('active');document.getElementById('drinks').scrollIntoView();}
 </script>
