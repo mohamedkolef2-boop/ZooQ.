@@ -17,7 +17,6 @@ body{margin:0;color:#fff;background:linear-gradient(rgba(15,23,42,0.88),rgba(15,
 .allCard{background:linear-gradient(135deg,#FFD700,#FFAA00);color:#5a3d00;margin:10px;padding:18px;border-radius:18px;cursor:pointer;font-size:20px;font-weight:bold;text-align:center;box-shadow:0 8px 25px rgba(255,170,0,0.5)}
 .hidden{display:none}
 .box{background:rgba(255,255,255,0.95);color:#111;margin:12px;padding:18px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,0.3)}
-.premium{background:linear-gradient(135deg,#FFD700,#FFAA00,#FF8C00);color:#5a3d00;padding:24px;text-align:center;border-radius:22px;margin:15px;cursor:pointer;font-size:22px;font-weight:bold;box-shadow:0 10px 35px rgba(255,170,0,0.6);border:2px solid #FFEC8B}
 .stage{display:flex;gap:12px;margin:12px}
 .stage div{flex:1;background:rgba(255,255,255,0.15);backdrop-filter:blur(12px);padding:45px 10px;border-radius:26px;text-align:center;cursor:pointer;border:2px solid rgba(255,255,255,0.3);box-shadow:0 10px 30px rgba(0,0,0,0.4);font-size:45px;min-height:150px;display:flex;flex-direction:column;justify-content:center}
 .stage div b{font-size:26px;margin:8px 0}
@@ -28,7 +27,6 @@ iframe{width:100%;height:230px;border-radius:16px;border:0}
 h3,h4{text-align:center}
 .teacher{background:#e8f5e9;padding:9px;border-radius:12px;text-align:center;font-weight:bold;color:#2e7d32;margin:5px 0}
 .heroImg{width:92%;margin:15px auto;border-radius:24px;display:block;box-shadow:0 15px 40px rgba(0,0,0,0.5);border:2px solid rgba(255,255,255,0.2)}
-.codeBox{background:#111;color:#FFD700;padding:20px;border-radius:16px;text-align:center;font-size:24px;font-weight:bold;margin:10px 0;letter-spacing:2px;border:2px dashed #FFD700}
 .commentItem{background:#f1f5f9;padding:12px;border-radius:14px;margin:8px 0;text-align:right}
 .commentItem b{color:#667eea}
 .likeBtn{background:#fff;border:1px solid #ddd;border-radius:20px;padding:6px 14px;cursor:pointer;font-size:14px;margin-top:6px;font-weight:bold}
@@ -57,7 +55,6 @@ h3,h4{text-align:center}
 
 <div id="home">
 <img class="heroImg" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1000">
-<div class="premium" onclick="goPremium('جميع المواد')">👑 بريميوم ذاكر الذهبي<br><small>امتحانات + ملخصات + اسئلة متوقعة - الدفع بفوري او فودافون كاش</small></div>
 <div class="stage">
 <div onclick="goStage('ابتدائي')">🎒<br><b>ابتدائي</b><br><small>اولى لساتة</small></div>
 <div onclick="goStage('اعدادي')">📚<br><b>اعدادي</b><br><small>اولى لتالتة</small></div>
@@ -68,16 +65,15 @@ h3,h4{text-align:center}
 <div style="text-align:center;background:rgba(255,255,255,0.95);color:#111;margin:12px;padding:18px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,0.3)">
   <h3>💬 كلم واتساب بتاعي على طول</h3>
   <p style="color:#666">امسح الـ QR بالكاميرا وهيفتح واتساب</p>
-  <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://wa.me/201010852209?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20%D8%B0%D8%A7%D9%83%D8%B1" style="border-radius:14px;border:3px solid #25D366;background:#fff;padding:8px">
-  <a href="https://wa.me/201010852209?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20%D8%B0%D8%A7%D9%83%D8%B1" target="_blank" style="display:block;background:#25D366;color:#fff;padding:14px;border-radius:14px;text-decoration:none;font-weight:bold;font-size:18px;margin-top:10px">💬 كلم واتساب 01010852209</a>
+  <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://wa.me/201010852209?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%AF%D8%B1%D8%B3" style="border-radius:14px;border:3px solid #25D366;background:#fff;padding:8px">
+  <a href="https://wa.me/201010852209" target="_blank" style="display:block;background:#25D366;color:#fff;padding:14px;border-radius:14px;text-decoration:none;font-weight:bold;font-size:18px;margin-top:10px">💬 كلم واتساب 01010852209</a>
 </div>
 
 <div class="box" style="text-align:center;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff">
-  <h3>📲 ادع 5 من صحابك وخد مادة مجاناً</h3>
+  <h3>📲 ادع 5 من صحابك</h3>
   <p>ابعت اللينك ده لصحابك على واتساب</p>
   <button class="btn btnGold" onclick="inviteFriends()">💬 ابعت لصحابي على واتساب</button>
   <p id="inviteMsg" style="font-weight:bold"></p>
-  <p style="font-size:13px">كل 5 صحاب يدخلوا = مادة بريميوم مجاناً شهر كامل</p>
   <button class="btn" onclick="copySiteLink()">🔗 انسخ لينك الموقع</button>
   <p id="copyMsg" style="color:#FFD700;font-weight:bold"></p>
 </div>
@@ -91,7 +87,7 @@ h3,h4{text-align:center}
     <div style="background:#5a3d00;color:#FFD700;padding:12px;border-radius:14px;min-width:70px"><b id="cdSecs" style="font-size:24px">0</b><br><small>ثانية</small></div>
   </div>
   <input type="date" id="examDate" onchange="saveExamDate()">
-  <p style="font-size:12px">👆 غير تاريخ الامتحان من هنا والعداد هيتغير لوحده - بكره هينقص يوم لوحده</p>
+  <p style="font-size:12px">👆 غير تاريخ الامتحان من هنا والعداد هيتغير لوحده</p>
 </div>
 
 <div class="box" style="text-align:center">
@@ -148,34 +144,10 @@ h3,h4{text-align:center}
 <div id="lessonPage" class="hidden">
 <div class="box"><h3 id="lessonName"></h3><div id="teacherName" class="teacher"></div><h4>📖 الشرح</h4><p id="expText"></p></div>
 <div class="box"><h4>🎥 فيديو شرح - مدرس سهل وبيفهم اي حد</h4><iframe id="videoFrame" allowfullscreen></iframe><p id="videoTitle" style="text-align:center;font-weight:bold"></p></div>
-<div class="box"><h4>❓ الاسئلة</h4><p>1) سؤال 1 هنا<br>2) سؤال 2 هنا<br>3) سؤال 3 هنا</p><button class="btn" onclick="goPremium(document.getElementById('subjectTitle').textContent)">📄 شيت الشرح والاسئلة - بريميوم</button></div>
+<div class="box"><h4>❓ الاسئلة</h4><p>1) سؤال 1 هنا<br>2) سؤال 2 هنا<br>3) سؤال 3 هنا</p><button class="btn" onclick="alert('الشيت مجاناً هنا 👇 حمل من الكومنتات تحت')">📄 شيت الشرح والاسئلة - مجاناً</button></div>
 <div class="box"><h4>⭐ قيّم الدرس ده</h4><button class="btn" onclick="document.getElementById('stars').style.display='block'">⭐ قيّم الدرس</button><div id="stars" style="text-align:center;display:none"></div><p id="rateMsg" style="text-align:center"></p><p style="text-align:center;color:#888;font-size:13px" id="lessonAvg">لسه مفيش تقييم للدرس ده</p></div>
 <div class="box"><h4>💬 كومنتات الدرس ده</h4><div id="comments"><p style="text-align:center;color:#888">لسه مفيش كومنتات، اكتب انت اول كومنت 👇</p></div><input id="cName" placeholder="اسمك"><textarea id="cText" placeholder="اكتب كومنتك هنا..."></textarea><button class="btn" onclick="addComment()">انشر الكومنت 💬</button></div>
 <button class="btn" onclick="show('lessons')">رجوع للدروس</button></div>
-
-<div id="premiumPage" class="hidden"><div class="box">
-<h3>👑 بريميوم ذاكر الذهبي - اشتراك شهر</h3>
-<p id="priceText" style="font-size:22px;font-weight:bold;color:green;text-align:center"></p>
-<p id="payMethods" style="text-align:center;background:#fff3cd;padding:12px;border-radius:12px"></p>
-<p>✅ امتحانات كاملة<br>✅ ملخص ليلة الامتحان<br>✅ اسئلة متوقعة<br>✅ اجابات نموذجية<br>✅ ردك انت عليه في الكومنتات<br>⏰ الاشتراك شهر كامل من يوم الدفع</p>
-<input id="pName" placeholder="اسمك"><select id="pYear" onchange="updateTotal()"></select>
-<div id="subjList" style="text-align:right;background:#f8f9fa;padding:15px;border-radius:14px;margin:10px 0"></div>
-<p style="font-size:22px;font-weight:bold;color:green;text-align:center">الإجمالي: <span id="totalPrice">0</span> جنيه</p>
-<p id="offerText" style="text-align:center;color:red;font-weight:bold"></p>
-<div style="background:#e5e7eb;border-radius:20px;height:22px;overflow:hidden;margin:10px 0;border:2px solid #ddd">
-  <div id="offerBar" style="height:100%;width:0%;background:linear-gradient(90deg,#667eea,#764ba2);transition:width 0.4s"></div>
-</div>
-<p id="barText" style="text-align:center;font-weight:bold;color:#667eea">اختار مادة عشان الشريط يمشي 👇</p>
-<input id="pPhone" placeholder="رقم موبايلك اللي هيجيله الكود في رسالة عادية">
-<div id="codeArea" class="hidden"><p style="text-align:center;font-weight:bold;color:green">🎉 الكود وصل!</p><div id="myCode" class="codeBox"></div><p style="text-align:center;font-size:13px;color:#666">الكود ده اتبعتلك في رسالة عادية على رقمك كمان</p><button class="btn btnGold" onclick="copyCode()">📋 انسخ الكود</button></div>
-<button class="btn btnGold" onclick="payWithFawry()">💰 ادفع <span id="btnPrice">0</span> جنيه بفوري</button>
-<button class="btn" onclick="payVodafone()">📱 ادفع فودافون كاش 01010852209</button>
-<div style="text-align:center;background:#e8f5e9;padding:15px;border-radius:16px;margin:10px 0">
-  <h4>📱 امسح الـ QR وكلم واتساب على طول</h4>
-  <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://wa.me/201010852209?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20%D8%B0%D8%A7%D9%83%D8%B1" style="border-radius:14px;border:3px solid #25D366;background:#fff;padding:8px">
-  <a href="https://wa.me/201010852209" target="_blank" style="display:block;background:#25D366;color:#fff;padding:14px;border-radius:14px;text-decoration:none;font-weight:bold;font-size:18px;margin-top:8px">💬 كلم واتساب من هنا على طول</a>
-</div>
-</div><button class="btn" onclick="show('home')">رجوع</button></div>
 
 <script>
 let years=["اولى ابتدائي","تانية ابتدائي","تالتة ابتدائي","رابعة ابتدائي","خامسة ابتدائي","ساتة ابتدائي","اولى اعدادي","تانية اعدادي","تالتة اعدادي","اولى ثانوي","تانية ثانوي","تالتة ثانوي"];
@@ -204,70 +176,9 @@ let videosByYear={
 "تانية اعدادي":[{id:"yhzAWdD8WYI",title:"الصحيح والمعتل - سهل",teacher:"👨‍🏫 مستر عبدالله جمعة - شرحه سهل"},{id:"eLfM-RFEIHA",title:"النحو - شرح سهل",teacher:"👨‍🏫 مستر مصطفى سبويه - شرحه سهل"}],
 "تالتة اعدادي":[{id:"btUs-uZJ1GY",title:"النحو - شرح سهل",teacher:"👨‍🏫 مستر مصطفى سبويه - شرحه سهل"},{id:"KM2ccO_b4CE",title:"قواعد النحو - سهل",teacher:"👨‍🏫 مستر عبدالله جمعة - شرحه سهل"}]
 };
-let currentYear="",currentTrack="",myCode="";
-let prices={"عربي":100,"انجليزي":100,"رياضة":100,"فيزياء":100,"كيمياء":100,"احياء":100,"جيولوجيا":100,"فلسفة":100,"علم نفس":100,"تاريخ":100,"جغرافيا":100,"علوم":100,"دراسات":100};
-let VODAFONE="01010852209";
+let currentYear="",currentTrack="";
 function showThanks(title,text){document.getElementById('thanksTitle').textContent=title||'شكرا!';document.getElementById('thanksText').textContent=text||'شكرا ليك';document.getElementById('thanksBox').style.display='flex';setTimeout(hideThanks,3500);}
 function hideThanks(){document.getElementById('thanksBox').style.display='none';}
-function getPrice(subject){for(let k in prices){if(subject && subject.includes(k))return prices[k];}return 100;}
-function buildSubjects(preselect){
-  let box=document.getElementById('subjList'); if(!box)return;
-  box.innerHTML='<h4>اختار المواد اللي عايزها 👇</h4>';
-  Object.keys(prices).forEach(s=>{
-    let checked=(preselect && preselect.includes(s))?'checked':'';
-    box.innerHTML+=`<label style="display:block;padding:10px;background:#fff;margin:6px 0;border-radius:10px;cursor:pointer"><input type="checkbox" value="${s}" ${checked} onchange="updateTotal()"> ${s} - 100 جنيه / شهر</label>`;
-  });
-  box.innerHTML+=`<label style="display:block;padding:12px;background:#FFD700;margin:6px 0;border-radius:10px;cursor:pointer;font-weight:bold"><input type="checkbox" id="cb_all" onchange="toggleAll()"> 📚 جميع المواد - عرض خاص</label>`;
-  updateTotal();
-}
-function toggleAll(){
-  let all=document.getElementById('cb_all').checked;
-  document.querySelectorAll('#subjList input[type=checkbox]').forEach(c=>{if(c.id!=="cb_all")c.checked=all;});
-  updateTotal();
-}
-function updateTotal(){
-  let selected=[];
-  document.querySelectorAll('#subjList input[type="checkbox"]').forEach(c=>{
-    if(c.checked && c.id!=="cb_all") selected.push(c.value);
-  });
-  let totalSubjects = document.querySelectorAll('#subjList input[type="checkbox"]:not(#cb_all)').length;
-  let total = selected.length * 100;
-  let offerText = "";
-  if(selected.length >= totalSubjects && totalSubjects>0){
-    total = total - (total * 0.30);
-    offerText = "👑 عرض كل المواد! خصم 30% - اشتراك شهر كامل";
-  } else if(selected.length >= 3){
-    total = total - (total * 0.10);
-    offerText = "🎉 عرض 3 مواد! خدت خصم 10% - اشتراك شهر";
-  }
-  document.getElementById('totalPrice').textContent=total;
-  document.getElementById('btnPrice').textContent=total;
-  document.getElementById('offerText').textContent=offerText;
-  document.getElementById('priceText').textContent=selected.length?("اخترت: "+selected.join(" + ")+" - الإجمالي "+total+" جنيه / شهر 🔥"):"اختار مادة على الأقل";
-  let percent = totalSubjects ? Math.round((selected.length/totalSubjects)*100) : 0;
-  let bar = document.getElementById('offerBar');
-  let barText = document.getElementById('barText');
-  if(bar){
-    bar.style.width = percent + "%";
-    if(selected.length===0){ bar.style.background="linear-gradient(90deg,#667eea,#764ba2)"; barText.textContent="اختار مادة عشان الشريط يمشي 👇"; }
-    else if(selected.length < 3){ bar.style.background="linear-gradient(90deg,#667eea,#764ba2)"; barText.textContent="اخترت "+selected.length+" من "+totalSubjects+" - فاضلك "+(3-selected.length)+" وتاخد خصم 10% 🔥"; }
-    else if(selected.length < totalSubjects){ bar.style.background="linear-gradient(90deg,#FFD700,#FFAA00)"; barText.textContent="🎉 مبروك خدت خصم 10%! اخترت "+selected.length+" من "+totalSubjects; }
-    else { bar.style.background="linear-gradient(90deg,#FFD700,#FF8C00,#FFD700)"; barText.textContent="👑 قفلت الشريط! اخترت كل المواد وخدت خصم 30%"; }
-  }
-  window.currentPrice=total;
-  window.currentSubject=selected.join(" + ")||"عربي";
-}
-function goPremium(subject){
-  let clean="عربي"; let preselect="";
-  if(subject && subject.includes("جميع المواد")){preselect="all";}
-  else{for(let k in prices){if(subject && subject.includes(k)){clean=k;preselect=k;break;}}}
-  window.currentSubject=clean;
-  document.getElementById('payMethods').innerHTML="📱 فودافون كاش: <b>"+VODAFONE+"</b><br>او ادفع فوري تحت 👇<br>بعد ما تحول ابعت صورة التحويل<br>⏰ الاشتراك شهر كامل";
-  show('premiumPage');
-  buildSubjects(preselect==="all"?Object.keys(prices).join(" "):preselect);
-  if(preselect==="all"){let c=document.getElementById('cb_all'); if(c){c.checked=true; toggleAll();}}
-}
-function payVodafone(){let price=window.currentPrice||100;if(!price){alert('اختار مادة الاول');return;}navigator.clipboard.writeText(VODAFONE);alert("انسخنا الرقم: "+VODAFONE+"\nحول "+price+" جنيه وبعدين ابعت صورة التحويل");}
 function getVideos(year,subject,track){
 let isSec=(year=="اولى ثانوي"||year=="تانية ثانوي"||year=="تالتة ثانوي");
 let isPrep=(year=="اولى اعدادي"||year=="تانية اعدادي"||year=="تالتة اعدادي");
@@ -276,7 +187,7 @@ if(isPrep){if(subject=="رياضة")return mathPrepVideos;if(subject=="انجل�
 if(!isSec)return videosByYear[year]||videosByYear["اولى ابتدائي"];
 if(subject=="فيزياء")return physicsVideos;if(subject=="كيمياء")return chemVideos;if(subject=="عربي")return arabicSecVideos;if(subject=="رياضة")return mathSecVideos;if(subject=="انجليزي")return englishSecVideos;if(subject=="احياء"||subject=="جيولوجيا")return bioVideos;if(subject=="فلسفة"||subject=="علم نفس")return philoVideos;if(subject=="تاريخ"||subject=="جغرافيا")return histVideos;return arabicSecVideos;
 }
-function show(id){document.querySelectorAll('#home,#years,#tracks,#subjects,#lessons,#lessonPage,#premiumPage').forEach(d=>d.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
+function show(id){document.querySelectorAll('#home,#years,#tracks,#subjects,#lessons,#lessonPage').forEach(d=>d.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
 function backFromSubjects(){if(currentYear.includes("ثانوي"))show('tracks');else show('years');}
 function goStage(stage){show('years');document.querySelectorAll('#yearList .card').forEach(c=>{c.style.display=c.textContent.includes(stage)?'block':'none'});}
 function openSubject(y,s,track){
@@ -288,7 +199,7 @@ vd.onclick=()=>{document.getElementById('lessonName').textContent=v.title;docume
 ll.appendChild(vd);
 });show('lessons')
 }
-function addAllSubjectsCard(list,y,track){let c=document.createElement('div');c.className='allCard';c.textContent='📚 جميع المواد';c.onclick=()=>openSubject(y,"جميع المواد",track);list.appendChild(c);}
+function addAllSubjectsCard(list,y,track){let c=document.createElement('div');c.className='allCard';c.textContent='📚 جميع المواد - مجاناً';c.onclick=()=>openSubject(y,"جميع المواد",track);list.appendChild(c);}
 function pickTrack(track){
 currentTrack=track;document.getElementById('yearTitle').textContent=currentYear+" - "+track;
 let list=document.getElementById('subjectList');list.innerHTML='';
@@ -306,7 +217,6 @@ subjectsNormal.forEach(s=>{let c=document.createElement('div');c.className='card
 addAllSubjectsCard(list,y,"");show('subjects')
 };
 document.getElementById('yearList').appendChild(d);
-let opt=document.createElement('option');opt.textContent=y;document.getElementById('pYear').appendChild(opt);
 });
 async function loadRating(){
 try{
@@ -335,7 +245,6 @@ div.appendChild(s);
 }
 }
 async function loadComments(place,boxId){
-  // عرض اللي متخزن في الموبايل الاول عشان ميختفيش
   if(place=='home'){
     let saved=JSON.parse(localStorage.getItem('zakerHomeComments')||'[]');
     if(saved.length){
@@ -412,13 +321,12 @@ function copySiteLink(){
 }
 function inviteFriends(){
   let link=window.location.href;
-  let text="جرب موقع ذاكر! شرح سهل وبريميوم رخيص، ولو دخلت من لينكي هاخد مادة مجاناً 😂🔥 "+link;
+  let text="جرب موقع ذاكر! شرح سهل ومجاني 😂🔥 "+link;
   window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
   let invites=parseInt(localStorage.getItem('zakerInvites')||0)+1;
   localStorage.setItem('zakerInvites',invites);
   let msg=document.getElementById('inviteMsg');
-  if(invites>=5){ if(msg)msg.textContent="🎉 مبروك! خدت مادة مجاناً - كلم واتساب بتاعي عشان تفعلها"; }
-  else if(msg) msg.textContent="✅ بعت لصاحبك! انت دعيت "+invites+" من 5 - فاضلك "+(5-invites)+" وتاخد مادة مجاناً";
+  if(msg) msg.textContent="✅ بعت لصاحبك! انت دعيت "+invites+" من صحابك";
 }
 let dailyQuestions=[
   {q:"ما هي عاصمة مصر؟",opts:["القاهرة","الاسكندرية","الجيزة"],a:0},
@@ -490,20 +398,10 @@ makeStars('homeStars','homeRateMsg');
 makeStars('stars','rateMsg');
 loadRating();
 loadComments('home','movingComments');
-buildSubjects("");
 loadDaily();
 updateCountdown();
 setInterval(()=>loadComments('home','movingComments'),5000);
 };
-async function payWithFawry(){
-let name=document.getElementById('pName').value||'طالب';let phone=document.getElementById('pPhone').value.trim();let year=document.getElementById('pYear').value;let subject=window.currentSubject||"عربي";
-if(!phone){alert('اكتب رقم موبايلك الاول اللي هيجيله الكود');return;}
-let price=window.currentPrice||100;
-if(!price){alert('اختار مادة الاول');return;}
-try{let r=await fetch('/api/fawry/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,year,subject,price})});let data=await r.json();if(data.payUrl)window.location.href=data.payUrl;else alert('لسه السيرفر مش شغال');}catch(e){alert('لسه السيرفر مش شغال، شغل السيرفر بتاع فوري الاول');}
-}
-function copyCode(){if(!myCode)myCode=localStorage.getItem('zakerCode')||'';navigator.clipboard.writeText(myCode).then(()=>alert('اتنسخ الكود: '+myCode));}
-async function checkCode(){let entered=prompt('اكتب كود البريميوم اللي جالك في الرسالة العادية:');if(!entered)return;try{let r=await fetch('/api/verify-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:entered})});let d=await r.json();if(d.ok)alert('✅ الكود صح! الشيت هيفتحلك دلوقتي');else alert('❌ الكود غلط او خلص');}catch(e){alert('❌ الكود غلط، اتأكد منه تاني');}}
 </script>
 </body>
 </html>
