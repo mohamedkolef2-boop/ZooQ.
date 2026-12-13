@@ -335,12 +335,26 @@ div.appendChild(s);
 }
 }
 async function loadComments(place,boxId){
+  // عرض اللي متخزن في الموبايل الاول عشان ميختفيش
+  if(place=='home'){
+    let saved=JSON.parse(localStorage.getItem('zakerHomeComments')||'[]');
+    if(saved.length){
+      let moveBox=document.getElementById('movingComments');
+      let html=saved.map((c,idx)=>`<div class="moveCard"><b>${c.name}:</b><br>${c.text}<br><small style="color:#888">${c.date||''}</small><br><button class="likeBtn" onclick="likeThis(this)">❤️ ${c.likes||0}</button></div>`).join('');
+      if(moveBox) moveBox.innerHTML=html+html;
+    }
+  }
 try{
 let r=await fetch('/api/comments?place='+encodeURIComponent(place));
 let data=await r.json();
 if(place=='home'){
 let moveBox=document.getElementById('movingComments');
-if(!data.length){if(moveBox&&!moveBox.querySelector('.moveCard'))moveBox.innerHTML='<p style="text-align:center;color:#888;width:100%">لسه مفيش كومنتات، اكتب انت اول كومنت 👇</p>';return;}
+if(!data.length){ 
+  let saved=JSON.parse(localStorage.getItem('zakerHomeComments')||'[]');
+  if(!saved.length && moveBox) moveBox.innerHTML='<p style="text-align:center;color:#888;width:100%">لسه مفيش كومنتات، اكتب انت اول كومنت 👇</p>';
+  return;
+}
+localStorage.setItem('zakerHomeComments',JSON.stringify(data));
 let html=data.map((c,idx)=>`<div class="moveCard"><b>${c.name}:</b><br>${c.text}<br><small style="color:#888">${c.date||''}</small><br><button class="likeBtn" onclick="likeComment('home',${idx},this)">❤️ ${c.likes||0}</button></div>`).join('');
 if(moveBox)moveBox.innerHTML=html+html;
 return;
@@ -371,8 +385,12 @@ card.innerHTML=`<b>${n}:</b><br>${t}<br><small style="color:#888">دلوقتي</
 moveBox.innerHTML='';
 moveBox.appendChild(card);
 moveBox.appendChild(card.cloneNode(true));
+let saved=JSON.parse(localStorage.getItem('zakerHomeComments')||'[]');
+saved.unshift({name:n,text:t,likes:0,date:'دلوقتي'});
+localStorage.setItem('zakerHomeComments',JSON.stringify(saved));
 try{await fetch('/api/comments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,text:t,place:'home'})});}catch(e){}
 document.getElementById('hcText').value='';
+setTimeout(()=>loadComments('home','movingComments'),500);
 }
 async function addComment(){
 let n=document.getElementById('cName').value||'طالب';
@@ -475,6 +493,7 @@ loadComments('home','movingComments');
 buildSubjects("");
 loadDaily();
 updateCountdown();
+setInterval(()=>loadComments('home','movingComments'),5000);
 };
 async function payWithFawry(){
 let name=document.getElementById('pName').value||'طالب';let phone=document.getElementById('pPhone').value.trim();let year=document.getElementById('pYear').value;let subject=window.currentSubject||"عربي";
